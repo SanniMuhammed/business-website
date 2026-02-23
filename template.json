@@ -1,0 +1,219 @@
+{
+  "template_id": "local-business-nextjs",
+  "version": "1.0.0",
+  "framework": "nextjs",
+  "stack": [
+    "nextjs",
+    "typescript",
+    "tailwind",
+    "prisma",
+    "sqlite"
+  ],
+  "description": "Professional local business website",
+  "customisation": {
+    "business_name": "BUSINESS",
+    "business_tagline": "Professional Services You Can Trust",
+    "business_email": "hello@business.com",
+    "business_phone": "+1 (555) 000-0000",
+    "business_address": "123 Main Street, City, State 00000",
+    "business_hours": "Mon-Fri 9am-6pm",
+    "accent_color": "#6366f1",
+    "accent_color_dark": "#4f46e5",
+    "logo_text": "B.",
+    "hero_headline": "Built for Your Community",
+    "hero_subheadline": "Professional services tailored to local businesses.",
+    "cta_primary": "Get a Free Quote",
+    "cta_secondary": "See Our Work",
+    "social_twitter": "",
+    "social_instagram": "",
+    "social_facebook": "",
+    "social_linkedin": ""
+  },
+  "pages": {
+    "/": {
+      "component": "src/app/page.tsx",
+      "sections": [
+        "Hero",
+        "Services",
+        "Testimonials",
+        "CTA"
+      ]
+    },
+    "/about": {
+      "component": "app/(marketing)/about/page.tsx",
+      "sections": [
+        "AboutHero",
+        "Team",
+        "Values",
+        "Stats"
+      ]
+    },
+    "/services": {
+      "component": "app/(marketing)/services/page.tsx",
+      "sections": [
+        "ServicesHero",
+        "ServicesList",
+        "Process",
+        "Pricing"
+      ]
+    },
+    "/contact": {
+      "component": "app/(marketing)/contact/page.tsx",
+      "sections": [
+        "ContactHero",
+        "ContactForm",
+        "ContactInfo"
+      ]
+    }
+  },
+  "files": {
+    "src/app/layout.tsx": {
+      "type": "layout",
+      "modifiable": [
+        "metadata",
+        "fonts"
+      ]
+    },
+    "src/app/globals.css": {
+      "type": "styles",
+      "modifiable": [
+        "colors",
+        "typography"
+      ]
+    },
+    "src/app/page.tsx": {
+      "type": "page",
+      "modifiable": [
+        "sections"
+      ]
+    },
+    "app/(marketing)/about/page.tsx": {
+      "type": "page",
+      "modifiable": [
+        "content"
+      ]
+    },
+    "app/(marketing)/services/page.tsx": {
+      "type": "page",
+      "modifiable": [
+        "content"
+      ]
+    },
+    "app/(marketing)/contact/page.tsx": {
+      "type": "page",
+      "modifiable": [
+        "form"
+      ]
+    },
+    "app/api/contact/route.ts": {
+      "type": "api",
+      "modifiable": [
+        "validation"
+      ]
+    },
+    "components/layout/Navbar.tsx": {
+      "type": "component",
+      "modifiable": [
+        "links",
+        "logo"
+      ]
+    },
+    "components/layout/Footer.tsx": {
+      "type": "component",
+      "modifiable": [
+        "links",
+        "social"
+      ]
+    },
+    "components/layout/Hero.tsx": {
+      "type": "section",
+      "modifiable": [
+        "headline",
+        "cta"
+      ]
+    },
+    "components/sections/Services.tsx": {
+      "type": "section",
+      "modifiable": [
+        "services_list"
+      ]
+    },
+    "components/sections/Testimonials.tsx": {
+      "type": "section",
+      "modifiable": [
+        "testimonials_list"
+      ]
+    },
+    "components/ui/Button.tsx": {
+      "type": "ui",
+      "modifiable": [
+        "variants"
+      ]
+    },
+    "components/ui/Card.tsx": {
+      "type": "ui",
+      "modifiable": [
+        "variants"
+      ]
+    },
+    "components/ui/Input.tsx": {
+      "type": "ui",
+      "modifiable": [
+        "variants"
+      ]
+    },
+    "lib/db.ts": {
+      "type": "lib",
+      "modifiable": false
+    },
+    "lib/utils.ts": {
+      "type": "lib",
+      "modifiable": false
+    },
+    "lib/validations.ts": {
+      "type": "lib",
+      "modifiable": [
+        "schemas"
+      ]
+    },
+    "prisma/schema.prisma": {
+      "type": "database",
+      "modifiable": [
+        "models"
+      ]
+    }
+  },
+  "generation_order": [
+    "prisma/schema.prisma",
+    "lib/db.ts",
+    "lib/utils.ts",
+    "lib/validations.ts",
+    "src/app/globals.css",
+    "src/app/layout.tsx",
+    "components/ui/Button.tsx",
+    "components/ui/Card.tsx",
+    "components/ui/Input.tsx",
+    "components/layout/Navbar.tsx",
+    "components/layout/Footer.tsx",
+    "components/layout/Hero.tsx",
+    "components/sections/Services.tsx",
+    "components/sections/Testimonials.tsx",
+    "app/api/contact/route.ts",
+    "src/app/page.tsx",
+    "app/(marketing)/about/page.tsx",
+    "app/(marketing)/services/page.tsx",
+    "app/(marketing)/contact/page.tsx"
+  ],
+  "agent_instructions": {
+    "modify_component": "Read template.json first. Make surgical edits only. Never rewrite entire files.",
+    "add_section": "Create in components/sections/. Import in target page.",
+    "add_page": "Create page.tsx in app/(marketing)/newpage/. Add to Navbar.",
+    "change_style": "Edit src/app/globals.css CSS variables only.",
+    "never_do": [
+      "Delete prisma/schema.prisma without migrating",
+      "Rewrite lib/db.ts",
+      "Change tsconfig.json",
+      "Modify .next/ directory"
+    ]
+  }
+}

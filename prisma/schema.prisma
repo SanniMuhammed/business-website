@@ -1,0 +1,39 @@
+datasource db {
+  provider = sqlite
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider        = prisma-client-js
+}
+
+model ContactSubmission {
+  id        Int     @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  service   String?
+  createdAt DateTime @default(now())
+}
+
+model Testimonial {
+  id        Int     @id
+  name      String
+  role      String
+  company   String?
+  quote     String
+  rating    Int
+  approved  Boolean @default(false)
+  createdAt DateTime
+}
+
+model Service {
+  id       Int     @id
+  title    String
+  description String
+  icon     String?
+  slug     String   @unique
+  order    Int
+  active   Boolean @default(true)
+}
